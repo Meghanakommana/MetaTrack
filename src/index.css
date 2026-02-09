@@ -1,0 +1,249 @@
+/* ===============================
+   CSS VARIABLES (THEME)
+================================ */
+
+:root {
+  --bg-app: #0f1115;
+  --bg-main: #0f1115;
+  --bg-sidebar: #141720;
+  --bg-card: #1a1e29;
+  --bg-hover: #23283a;
+  --bg-active: #2c3150;
+
+  --text-main: #ffffff;
+  --text-muted: #9aa0b4;
+
+  --border-subtle: rgba(255, 255, 255, 0.12);
+}
+
+.light {
+  --bg-app: #f6f7fb;
+  --bg-main: #ffffff;
+  --bg-sidebar: #f0f1f5;
+  --bg-card: #ffffff;
+  --bg-hover: #eef0f7;
+  --bg-active: #dfe3f0;
+
+  --text-main: #111111;
+  --text-muted: #555555;
+
+  --border-subtle: rgba(0, 0, 0, 0.12);
+}
+
+/* ===============================
+   APP LAYOUT
+================================ */
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===============================
+   SIDEBAR
+================================ */
+
+.sidebar {
+  width: 240px;
+  padding: 20px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* Sidebar buttons */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.nav:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+  transform: translateX(4px);
+}
+
+.nav.active {
+  background: var(--bg-active);
+  color: var(--text-main);
+}
+
+/* ===============================
+   MAIN CONTENT
+================================ */
+
+.main-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  background: var(--bg-main);
+}
+
+/* ===============================
+   PAGE HEADER
+================================ */
+
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background: var(--bg-main);
+  padding: 8px 0 4px;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ===============================
+   SECTION DIVIDER
+================================ */
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  margin: 14px 0 20px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--border-subtle),
+    transparent
+  );
+
+  transform-origin: center;
+  animation: dividerSlide 0.25s ease-out;
+}
+
+@keyframes dividerSlide {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* ===============================
+   SECTION TITLES
+================================ */
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 24px 0 10px;
+  opacity: 0.7;
+}
+
+/* ===============================
+   FILE ROW
+================================ */
+
+.file-row {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  margin-bottom: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  animation: fadeSlideIn 0.25s ease forwards;
+}
+
+/* Hover */
+.file-row:hover {
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Active (clicked) */
+.file-row.active {
+  background: var(--bg-active);
+  transform: scale(0.98);
+}
+
+/* Icon */
+.file-icon {
+  font-size: 20px;
+}
+
+/* Name */
+.file-name {
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+/* ===============================
+   SEARCH INPUT
+================================ */
+
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: none;
+
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 16px;
+
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
